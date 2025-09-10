@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.demo.todo.AppTest" time="1.137" tests="2" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/baihe/demo-ccpm-proj/backend/target/test-classes:/Users/baihe/demo-ccpm-proj/backend/target/classes:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.2.0/spring-boot-starter-web-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter/3.2.0/spring-boot-starter-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.2.0/spring-boot-starter-logging-3.2.0.jar:/Users/baihe/.m2/repository/ch/qos/logback/logback-classic/1.4.11/logback-classic-1.4.11.jar:/Users/baihe/.m2/repository/ch/qos/logback/logback-core/1.4.11/logback-core-1.4.11.jar:/Users/baihe/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.21.1/log4j-to-slf4j-2.21.1.jar:/Users/baihe/.m2/repository/org/apache/logging/log4j/log4j-api/2.21.1/log4j-api-2.21.1.jar:/Users/baihe/.m2/repository/org/slf4j/jul-to-slf4j/2.0.9/jul-to-slf4j-2.0.9.jar:/Users/baihe/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/Users/baihe/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.2.0/spring-boot-starter-json-3.2.0.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.15.3/jackson-datatype-jdk8-2.15.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.3/jackson-datatype-jsr310-2.15.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.15.3/jackson-module-parameter-names-2.15.3.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.2.0/spring-boot-starter-tomcat-3.2.0.jar:/Users/baihe/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.16/tomcat-embed-core-10.1.16.jar:/Users/baihe/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.16/tomcat-embed-websocket-10.1.16.jar:/Users/baihe/.m2/repository/org/springframework/spring-web/6.1.1/spring-web-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-beans/6.1.1/spring-beans-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-webmvc/6.1.1/spring-webmvc-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-context/6.1.1/spring-context-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-expression/6.1.1/spring-expression-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/3.2.0/spring-boot-starter-data-jpa-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-aop/3.2.0/spring-boot-starter-aop-3.2.0.jar:/Users/baihe/.m2/repository/org/aspectj/aspectjweaver/1.9.20.1/aspectjweaver-1.9.20.1.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.2.0/spring-boot-starter-jdbc-3.2.0.jar:/Users/baihe/.m2/repository/com/zaxxer/HikariCP/5.0.1/HikariCP-5.0.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-jdbc/6.1.1/spring-jdbc-6.1.1.jar:/Users/baihe/.m2/repository/org/hibernate/orm/hibernate-core/6.3.1.Final/hibernate-core-6.3.1.Final.jar:/Users/baihe/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar:/Users/baihe/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/Users/baihe/.m2/repository/org/jboss/logging/jboss-logging/3.5.3.Final/jboss-logging-3.5.3.Final.jar:/Users/baihe/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/Users/baihe/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/Users/baihe/.m2/repository/com/fasterxml/classmate/1.6.0/classmate-1.6.0.jar:/Users/baihe/.m2/repository/net/bytebuddy/byte-buddy/1.14.10/byte-buddy-1.14.10.jar:/Users/baihe/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.4/jaxb-runtime-4.0.4.jar:/Users/baihe/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.4/jaxb-core-4.0.4.jar:/Users/baihe/.m2/repository/org/eclipse/angus/angus-activation/2.0.1/angus-activation-2.0.1.jar:/Users/baihe/.m2/repository/org/glassfish/jaxb/txw2/4.0.4/txw2-4.0.4.jar:/Users/baihe/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar:/Users/baihe/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/Users/baihe/.m2/repository/org/antlr/antlr4-runtime/4.10.1/antlr4-runtime-4.10.1.jar:/Users/baihe/.m2/repository/org/springframework/data/spring-data-jpa/3.2.0/spring-data-jpa-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/data/spring-data-commons/3.2.0/spring-data-commons-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/spring-orm/6.1.1/spring-orm-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-tx/6.1.1/spring-tx-6.1.1.jar:/Users/baihe/.m2/repository/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/Users/baihe/.m2/repository/org/springframework/spring-aspects/6.1.1/spring-aspects-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.2.0/spring-boot-starter-validation-3.2.0.jar:/Users/baihe/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.16/tomcat-embed-el-10.1.16.jar:/Users/baihe/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.1.Final/hibernate-validator-8.0.1.Final.jar:/Users/baihe/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.2.0/spring-boot-starter-actuator-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.2.0/spring-boot-actuator-autoconfigure-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-actuator/3.2.0/spring-boot-actuator-3.2.0.jar:/Users/baihe/.m2/repository/io/micrometer/micrometer-observation/1.12.0/micrometer-observation-1.12.0.jar:/Users/baihe/.m2/repository/io/micrometer/micrometer-commons/1.12.0/micrometer-commons-1.12.0.jar:/Users/baihe/.m2/repository/io/micrometer/micrometer-jakarta9/1.12.0/micrometer-jakarta9-1.12.0.jar:/Users/baihe/.m2/repository/io/micrometer/micrometer-core/1.12.0/micrometer-core-1.12.0.jar:/Users/baihe/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar:/Users/baihe/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-security/3.2.0/spring-boot-starter-security-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/spring-aop/6.1.1/spring-aop-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/security/spring-security-config/6.2.0/spring-security-config-6.2.0.jar:/Users/baihe/.m2/repository/org/springframework/security/spring-security-core/6.2.0/spring-security-core-6.2.0.jar:/Users/baihe/.m2/repository/org/springframework/security/spring-security-web/6.2.0/spring-security-web-6.2.0.jar:/Users/baihe/.m2/repository/io/jsonwebtoken/jjwt-api/0.12.3/jjwt-api-0.12.3.jar:/Users/baihe/.m2/repository/io/jsonwebtoken/jjwt-impl/0.12.3/jjwt-impl-0.12.3.jar:/Users/baihe/.m2/repository/io/jsonwebtoken/jjwt-jackson/0.12.3/jjwt-jackson-0.12.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.3/jackson-databind-2.15.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.3/jackson-annotations-2.15.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.3/jackson-core-2.15.3.jar:/Users/baihe/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-ui/2.2.0/springdoc-openapi-starter-webmvc-ui-2.2.0.jar:/Users/baihe/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-api/2.2.0/springdoc-openapi-starter-webmvc-api-2.2.0.jar:/Users/baihe/.m2/repository/org/springdoc/springdoc-openapi-starter-common/2.2.0/springdoc-openapi-starter-common-2.2.0.jar:/Users/baihe/.m2/repository/io/swagger/core/v3/swagger-core-jakarta/2.2.15/swagger-core-jakarta-2.2.15.jar:/Users/baihe/.m2/repository/org/apache/commons/commons-lang3/3.13.0/commons-lang3-3.13.0.jar:/Users/baihe/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.15/swagger-annotations-jakarta-2.2.15.jar:/Users/baihe/.m2/repository/io/swagger/core/v3/swagger-models-jakarta/2.2.15/swagger-models-jakarta-2.2.15.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.15.3/jackson-dataformat-yaml-2.15.3.jar:/Users/baihe/.m2/repository/org/webjars/swagger-ui/5.2.0/swagger-ui-5.2.0.jar:/Users/baihe/.m2/repository/org/springframework/security/spring-security-crypto/6.2.0/spring-security-crypto-6.2.0.jar:/Users/baihe/.m2/repository/com/h2database/h2/2.2.224/h2-2.2.224.jar:/Users/baihe/.m2/repository/org/postgresql/postgresql/42.6.0/postgresql-42.6.0.jar:/Users/baihe/.m2/repository/org/checkerframework/checker-qual/3.31.0/checker-qual-3.31.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-devtools/3.2.0/spring-boot-devtools-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot/3.2.0/spring-boot-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.2.0/spring-boot-autoconfigure-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.2.0/spring-boot-starter-test-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-test/3.2.0/spring-boot-test-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.2.0/spring-boot-test-autoconfigure-3.2.0.jar:/Users/baihe/.m2/repository/com/jayway/jsonpath/json-path/2.8.0/json-path-2.8.0.jar:/Users/baihe/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.1/jakarta.xml.bind-api-4.0.1.jar:/Users/baihe/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.2/jakarta.activation-api-2.1.2.jar:/Users/baihe/.m2/repository/net/minidev/json-smart/2.5.0/json-smart-2.5.0.jar:/Users/baihe/.m2/repository/net/minidev/accessors-smart/2.5.0/accessors-smart-2.5.0.jar:/Users/baihe/.m2/repository/org/ow2/asm/asm/9.3/asm-9.3.jar:/Users/baihe/.m2/repository/org/assertj/assertj-core/3.24.2/assertj-core-3.24.2.jar:/Users/baihe/.m2/repository/org/awaitility/awaitility/4.2.0/awaitility-4.2.0.jar:/Users/baihe/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/Users/baihe/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.1/junit-jupiter-5.10.1.jar:/Users/baihe/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar:/Users/baihe/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/baihe/.m2/repository/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar:/Users/baihe/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/baihe/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.1/junit-jupiter-params-5.10.1.jar:/Users/baihe/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.1/junit-jupiter-engine-5.10.1.jar:/Users/baihe/.m2/repository/org/junit/platform/junit-platform-engine/1.10.1/junit-platform-engine-1.10.1.jar:/Users/baihe/.m2/repository/org/mockito/mockito-core/5.7.0/mockito-core-5.7.0.jar:/Users/baihe/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.10/byte-buddy-agent-1.14.10.jar:/Users/baihe/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/baihe/.m2/repository/org/mockito/mockito-junit-jupiter/5.7.0/mockito-junit-jupiter-5.7.0.jar:/Users/baihe/.m2/repository/org/skyscreamer/jsonassert/1.5.1/jsonassert-1.5.1.jar:/Users/baihe/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/Users/baihe/.m2/repository/org/springframework/spring-core/6.1.1/spring-core-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-jcl/6.1.1/spring-jcl-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-test/6.1.1/spring-test-6.1.1.jar:/Users/baihe/.m2/repository/org/xmlunit/xmlunit-core/2.9.1/xmlunit-core-2.9.1.jar:"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/graalvm-jdk-17/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/baihe/demo-ccpm-proj/backend/target/surefire/surefirebooter-20250910144759218_3.jar /Users/baihe/demo-ccpm-proj/backend/target/surefire 2025-09-10T14-47-59_142-jvmRun1 surefire-20250910144759218_1tmp surefire_0-20250910144759218_2tmp"/>
+    <property name="http.nonProxyHosts" value="127.0.0.1|192.168.0.0/16|*.192.168.0.0/16|10.0.0.0/8|*.10.0.0.0/8|172.16.0.0/12|*.172.16.0.0/12|172.29.0.0/16|*.172.29.0.0/16|localhost|*.localhost|local|*.local|crashlytics.com|*.crashlytics.com|&lt;local&gt;|*.&lt;local&gt;"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/baihe/demo-ccpm-proj/backend/target/test-classes:/Users/baihe/demo-ccpm-proj/backend/target/classes:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.2.0/spring-boot-starter-web-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter/3.2.0/spring-boot-starter-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.2.0/spring-boot-starter-logging-3.2.0.jar:/Users/baihe/.m2/repository/ch/qos/logback/logback-classic/1.4.11/logback-classic-1.4.11.jar:/Users/baihe/.m2/repository/ch/qos/logback/logback-core/1.4.11/logback-core-1.4.11.jar:/Users/baihe/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.21.1/log4j-to-slf4j-2.21.1.jar:/Users/baihe/.m2/repository/org/apache/logging/log4j/log4j-api/2.21.1/log4j-api-2.21.1.jar:/Users/baihe/.m2/repository/org/slf4j/jul-to-slf4j/2.0.9/jul-to-slf4j-2.0.9.jar:/Users/baihe/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/Users/baihe/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.2.0/spring-boot-starter-json-3.2.0.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.15.3/jackson-datatype-jdk8-2.15.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.3/jackson-datatype-jsr310-2.15.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.15.3/jackson-module-parameter-names-2.15.3.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.2.0/spring-boot-starter-tomcat-3.2.0.jar:/Users/baihe/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.16/tomcat-embed-core-10.1.16.jar:/Users/baihe/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.16/tomcat-embed-websocket-10.1.16.jar:/Users/baihe/.m2/repository/org/springframework/spring-web/6.1.1/spring-web-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-beans/6.1.1/spring-beans-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-webmvc/6.1.1/spring-webmvc-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-context/6.1.1/spring-context-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-expression/6.1.1/spring-expression-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/3.2.0/spring-boot-starter-data-jpa-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-aop/3.2.0/spring-boot-starter-aop-3.2.0.jar:/Users/baihe/.m2/repository/org/aspectj/aspectjweaver/1.9.20.1/aspectjweaver-1.9.20.1.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.2.0/spring-boot-starter-jdbc-3.2.0.jar:/Users/baihe/.m2/repository/com/zaxxer/HikariCP/5.0.1/HikariCP-5.0.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-jdbc/6.1.1/spring-jdbc-6.1.1.jar:/Users/baihe/.m2/repository/org/hibernate/orm/hibernate-core/6.3.1.Final/hibernate-core-6.3.1.Final.jar:/Users/baihe/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar:/Users/baihe/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/Users/baihe/.m2/repository/org/jboss/logging/jboss-logging/3.5.3.Final/jboss-logging-3.5.3.Final.jar:/Users/baihe/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/Users/baihe/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/Users/baihe/.m2/repository/com/fasterxml/classmate/1.6.0/classmate-1.6.0.jar:/Users/baihe/.m2/repository/net/bytebuddy/byte-buddy/1.14.10/byte-buddy-1.14.10.jar:/Users/baihe/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.4/jaxb-runtime-4.0.4.jar:/Users/baihe/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.4/jaxb-core-4.0.4.jar:/Users/baihe/.m2/repository/org/eclipse/angus/angus-activation/2.0.1/angus-activation-2.0.1.jar:/Users/baihe/.m2/repository/org/glassfish/jaxb/txw2/4.0.4/txw2-4.0.4.jar:/Users/baihe/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar:/Users/baihe/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/Users/baihe/.m2/repository/org/antlr/antlr4-runtime/4.10.1/antlr4-runtime-4.10.1.jar:/Users/baihe/.m2/repository/org/springframework/data/spring-data-jpa/3.2.0/spring-data-jpa-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/data/spring-data-commons/3.2.0/spring-data-commons-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/spring-orm/6.1.1/spring-orm-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-tx/6.1.1/spring-tx-6.1.1.jar:/Users/baihe/.m2/repository/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/Users/baihe/.m2/repository/org/springframework/spring-aspects/6.1.1/spring-aspects-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.2.0/spring-boot-starter-validation-3.2.0.jar:/Users/baihe/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.16/tomcat-embed-el-10.1.16.jar:/Users/baihe/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.1.Final/hibernate-validator-8.0.1.Final.jar:/Users/baihe/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.2.0/spring-boot-starter-actuator-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.2.0/spring-boot-actuator-autoconfigure-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-actuator/3.2.0/spring-boot-actuator-3.2.0.jar:/Users/baihe/.m2/repository/io/micrometer/micrometer-observation/1.12.0/micrometer-observation-1.12.0.jar:/Users/baihe/.m2/repository/io/micrometer/micrometer-commons/1.12.0/micrometer-commons-1.12.0.jar:/Users/baihe/.m2/repository/io/micrometer/micrometer-jakarta9/1.12.0/micrometer-jakarta9-1.12.0.jar:/Users/baihe/.m2/repository/io/micrometer/micrometer-core/1.12.0/micrometer-core-1.12.0.jar:/Users/baihe/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar:/Users/baihe/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-security/3.2.0/spring-boot-starter-security-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/spring-aop/6.1.1/spring-aop-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/security/spring-security-config/6.2.0/spring-security-config-6.2.0.jar:/Users/baihe/.m2/repository/org/springframework/security/spring-security-core/6.2.0/spring-security-core-6.2.0.jar:/Users/baihe/.m2/repository/org/springframework/security/spring-security-web/6.2.0/spring-security-web-6.2.0.jar:/Users/baihe/.m2/repository/io/jsonwebtoken/jjwt-api/0.12.3/jjwt-api-0.12.3.jar:/Users/baihe/.m2/repository/io/jsonwebtoken/jjwt-impl/0.12.3/jjwt-impl-0.12.3.jar:/Users/baihe/.m2/repository/io/jsonwebtoken/jjwt-jackson/0.12.3/jjwt-jackson-0.12.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.3/jackson-databind-2.15.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.3/jackson-annotations-2.15.3.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.3/jackson-core-2.15.3.jar:/Users/baihe/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-ui/2.2.0/springdoc-openapi-starter-webmvc-ui-2.2.0.jar:/Users/baihe/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-api/2.2.0/springdoc-openapi-starter-webmvc-api-2.2.0.jar:/Users/baihe/.m2/repository/org/springdoc/springdoc-openapi-starter-common/2.2.0/springdoc-openapi-starter-common-2.2.0.jar:/Users/baihe/.m2/repository/io/swagger/core/v3/swagger-core-jakarta/2.2.15/swagger-core-jakarta-2.2.15.jar:/Users/baihe/.m2/repository/org/apache/commons/commons-lang3/3.13.0/commons-lang3-3.13.0.jar:/Users/baihe/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.15/swagger-annotations-jakarta-2.2.15.jar:/Users/baihe/.m2/repository/io/swagger/core/v3/swagger-models-jakarta/2.2.15/swagger-models-jakarta-2.2.15.jar:/Users/baihe/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.15.3/jackson-dataformat-yaml-2.15.3.jar:/Users/baihe/.m2/repository/org/webjars/swagger-ui/5.2.0/swagger-ui-5.2.0.jar:/Users/baihe/.m2/repository/org/springframework/security/spring-security-crypto/6.2.0/spring-security-crypto-6.2.0.jar:/Users/baihe/.m2/repository/com/h2database/h2/2.2.224/h2-2.2.224.jar:/Users/baihe/.m2/repository/org/postgresql/postgresql/42.6.0/postgresql-42.6.0.jar:/Users/baihe/.m2/repository/org/checkerframework/checker-qual/3.31.0/checker-qual-3.31.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-devtools/3.2.0/spring-boot-devtools-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot/3.2.0/spring-boot-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.2.0/spring-boot-autoconfigure-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.2.0/spring-boot-starter-test-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-test/3.2.0/spring-boot-test-3.2.0.jar:/Users/baihe/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.2.0/spring-boot-test-autoconfigure-3.2.0.jar:/Users/baihe/.m2/repository/com/jayway/jsonpath/json-path/2.8.0/json-path-2.8.0.jar:/Users/baihe/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.1/jakarta.xml.bind-api-4.0.1.jar:/Users/baihe/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.2/jakarta.activation-api-2.1.2.jar:/Users/baihe/.m2/repository/net/minidev/json-smart/2.5.0/json-smart-2.5.0.jar:/Users/baihe/.m2/repository/net/minidev/accessors-smart/2.5.0/accessors-smart-2.5.0.jar:/Users/baihe/.m2/repository/org/ow2/asm/asm/9.3/asm-9.3.jar:/Users/baihe/.m2/repository/org/assertj/assertj-core/3.24.2/assertj-core-3.24.2.jar:/Users/baihe/.m2/repository/org/awaitility/awaitility/4.2.0/awaitility-4.2.0.jar:/Users/baihe/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/Users/baihe/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.1/junit-jupiter-5.10.1.jar:/Users/baihe/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar:/Users/baihe/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/baihe/.m2/repository/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar:/Users/baihe/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/baihe/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.1/junit-jupiter-params-5.10.1.jar:/Users/baihe/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.1/junit-jupiter-engine-5.10.1.jar:/Users/baihe/.m2/repository/org/junit/platform/junit-platform-engine/1.10.1/junit-platform-engine-1.10.1.jar:/Users/baihe/.m2/repository/org/mockito/mockito-core/5.7.0/mockito-core-5.7.0.jar:/Users/baihe/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.10/byte-buddy-agent-1.14.10.jar:/Users/baihe/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/baihe/.m2/repository/org/mockito/mockito-junit-jupiter/5.7.0/mockito-junit-jupiter-5.7.0.jar:/Users/baihe/.m2/repository/org/skyscreamer/jsonassert/1.5.1/jsonassert-1.5.1.jar:/Users/baihe/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/Users/baihe/.m2/repository/org/springframework/spring-core/6.1.1/spring-core-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-jcl/6.1.1/spring-jcl-6.1.1.jar:/Users/baihe/.m2/repository/org/springframework/spring-test/6.1.1/spring-test-6.1.1.jar:/Users/baihe/.m2/repository/org/xmlunit/xmlunit-core/2.9.1/xmlunit-core-2.9.1.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/baihe"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2024-07-16"/>
+    <property name="java.home" value="/Library/Java/JavaVirtualMachines/graalvm-jdk-17/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/baihe/demo-ccpm-proj/backend"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="jdk.internal.vm.ci.enabled" value="true"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/baihe/demo-ccpm-proj/backend/target/surefire/surefirebooter-20250910144759218_3.jar"/>
+    <property name="user.script" value="Hans"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="127.0.0.1|192.168.0.0/16|*.192.168.0.0/16|10.0.0.0/8|*.10.0.0.0/8|172.16.0.0/12|*.172.16.0.0/12|172.29.0.0/16|*.172.29.0.0/16|localhost|*.localhost|local|*.local|crashlytics.com|*.crashlytics.com|&lt;local&gt;|*.&lt;local&gt;"/>
+    <property name="java.runtime.version" value="17.0.12+8-LTS-jvmci-23.0-b41"/>
+    <property name="user.name" value="baihe"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="15.6.1"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Oracle GraalVM 17.0.12+8.1"/>
+    <property name="localRepository" value="/Users/baihe/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="/var/folders/f0/s2brr7d956sc2j7rxnzh7hm40000gn/T/"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="17.0.12"/>
+    <property name="user.dir" value="/Users/baihe/demo-ccpm-proj/backend"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="46270"/>
+    <property name="failIfNoTests" value="false"/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/baihe/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="17.0.12+8-LTS-jvmci-23.0-b41"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="socksNonProxyHosts" value="127.0.0.1|192.168.0.0/16|*.192.168.0.0/16|10.0.0.0/8|*.10.0.0.0/8|172.16.0.0/12|*.172.16.0.0/12|172.29.0.0/16|*.172.29.0.0/16|localhost|*.localhost|local|*.local|crashlytics.com|*.crashlytics.com|&lt;local&gt;|*.&lt;local&gt;"/>
+    <property name="java.class.version" value="61.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[todo-backend] "/>
+  </properties>
+  <testcase name="applicationStartsSuccessfully" classname="com.demo.todo.AppTest" time="0.007">
+    <system-out><![CDATA[2025-09-10T14:48:01.150+08:00  INFO 46270 --- [todo-backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.demo.todo.AppTest]: AppTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-10T14:48:01.153+08:00  INFO 46270 --- [todo-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.demo.todo.App for test class com.demo.todo.AppTest
+2025-09-10T14:48:01.158+08:00  INFO 46270 --- [todo-backend] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2025-09-10T14:48:01.171+08:00  INFO 46270 --- [todo-backend] [           main] com.demo.todo.AppTest                    : Starting AppTest using Java 17.0.12 with PID 46270 (started by baihe in /Users/baihe/demo-ccpm-proj/backend)
+2025-09-10T14:48:01.172+08:00 DEBUG 46270 --- [todo-backend] [           main] com.demo.todo.AppTest                    : Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-10T14:48:01.172+08:00  INFO 46270 --- [todo-backend] [           main] com.demo.todo.AppTest                    : The following 1 profile is active: "dev"
+2025-09-10T14:48:01.172+08:00 DEBUG 46270 --- [todo-backend] [           main] o.s.w.c.s.GenericWebApplicationContext   : Refreshing org.springframework.web.context.support.GenericWebApplicationContext@7f6b3f4c
+2025-09-10T14:48:01.401+08:00  INFO 46270 --- [todo-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-10T14:48:01.405+08:00  INFO 46270 --- [todo-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 4 JPA repository interfaces.
+2025-09-10T14:48:01.559+08:00  INFO 46270 --- [todo-backend] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-10T14:48:01.560+08:00  INFO 46270 --- [todo-backend] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration boolean -> org.hibernate.type.BasicTypeReference@5348d83c
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration boolean -> org.hibernate.type.BasicTypeReference@5348d83c
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Boolean -> org.hibernate.type.BasicTypeReference@5348d83c
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration numeric_boolean -> org.hibernate.type.BasicTypeReference@477021ee
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration org.hibernate.type.NumericBooleanConverter -> org.hibernate.type.BasicTypeReference@477021ee
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration true_false -> org.hibernate.type.BasicTypeReference@2180e789
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration org.hibernate.type.TrueFalseConverter -> org.hibernate.type.BasicTypeReference@2180e789
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration yes_no -> org.hibernate.type.BasicTypeReference@5e9bbd9d
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration org.hibernate.type.YesNoConverter -> org.hibernate.type.BasicTypeReference@5e9bbd9d
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration byte -> org.hibernate.type.BasicTypeReference@4b87074a
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration byte -> org.hibernate.type.BasicTypeReference@4b87074a
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Byte -> org.hibernate.type.BasicTypeReference@4b87074a
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration binary -> org.hibernate.type.BasicTypeReference@d3e3085
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration byte[] -> org.hibernate.type.BasicTypeReference@d3e3085
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration [B -> org.hibernate.type.BasicTypeReference@d3e3085
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration binary_wrapper -> org.hibernate.type.BasicTypeReference@5b1efaaf
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration wrapper-binary -> org.hibernate.type.BasicTypeReference@5b1efaaf
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration image -> org.hibernate.type.BasicTypeReference@27585351
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration blob -> org.hibernate.type.BasicTypeReference@2de6f1bc
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Blob -> org.hibernate.type.BasicTypeReference@2de6f1bc
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_blob -> org.hibernate.type.BasicTypeReference@5b35c7d
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_blob_wrapper -> org.hibernate.type.BasicTypeReference@29d405e6
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration short -> org.hibernate.type.BasicTypeReference@4c731956
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration short -> org.hibernate.type.BasicTypeReference@4c731956
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Short -> org.hibernate.type.BasicTypeReference@4c731956
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration integer -> org.hibernate.type.BasicTypeReference@56826a75
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration int -> org.hibernate.type.BasicTypeReference@56826a75
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Integer -> org.hibernate.type.BasicTypeReference@56826a75
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration long -> org.hibernate.type.BasicTypeReference@49cd946c
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration long -> org.hibernate.type.BasicTypeReference@49cd946c
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Long -> org.hibernate.type.BasicTypeReference@49cd946c
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration float -> org.hibernate.type.BasicTypeReference@40bf4386
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration float -> org.hibernate.type.BasicTypeReference@40bf4386
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Float -> org.hibernate.type.BasicTypeReference@40bf4386
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration double -> org.hibernate.type.BasicTypeReference@14d25b6e
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration double -> org.hibernate.type.BasicTypeReference@14d25b6e
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Double -> org.hibernate.type.BasicTypeReference@14d25b6e
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration big_integer -> org.hibernate.type.BasicTypeReference@51c65a43
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.math.BigInteger -> org.hibernate.type.BasicTypeReference@51c65a43
+2025-09-10T14:48:01.560+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration big_decimal -> org.hibernate.type.BasicTypeReference@740dcae3
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.math.BigDecimal -> org.hibernate.type.BasicTypeReference@740dcae3
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration character -> org.hibernate.type.BasicTypeReference@4e140497
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration char -> org.hibernate.type.BasicTypeReference@4e140497
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Character -> org.hibernate.type.BasicTypeReference@4e140497
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration character_nchar -> org.hibernate.type.BasicTypeReference@481b2f10
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration string -> org.hibernate.type.BasicTypeReference@2b6c7012
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.String -> org.hibernate.type.BasicTypeReference@2b6c7012
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration nstring -> org.hibernate.type.BasicTypeReference@31acfd4e
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration characters -> org.hibernate.type.BasicTypeReference@5f726750
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration char[] -> org.hibernate.type.BasicTypeReference@5f726750
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration [C -> org.hibernate.type.BasicTypeReference@5f726750
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration wrapper-characters -> org.hibernate.type.BasicTypeReference@4e80a001
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration text -> org.hibernate.type.BasicTypeReference@624b523
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration ntext -> org.hibernate.type.BasicTypeReference@50b46e24
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration clob -> org.hibernate.type.BasicTypeReference@1c30cb85
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Clob -> org.hibernate.type.BasicTypeReference@1c30cb85
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration nclob -> org.hibernate.type.BasicTypeReference@577bf0aa
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.NClob -> org.hibernate.type.BasicTypeReference@577bf0aa
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_clob -> org.hibernate.type.BasicTypeReference@7455dacb
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_clob_char_array -> org.hibernate.type.BasicTypeReference@7634f2b
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_clob_character_array -> org.hibernate.type.BasicTypeReference@1d15c0a1
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_nclob -> org.hibernate.type.BasicTypeReference@15639d09
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_nclob_character_array -> org.hibernate.type.BasicTypeReference@4fba8eec
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_nclob_char_array -> org.hibernate.type.BasicTypeReference@52bd9a27
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration Duration -> org.hibernate.type.BasicTypeReference@611e5819
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.Duration -> org.hibernate.type.BasicTypeReference@611e5819
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration LocalDateTime -> org.hibernate.type.BasicTypeReference@681c0ae6
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.LocalDateTime -> org.hibernate.type.BasicTypeReference@681c0ae6
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration LocalDate -> org.hibernate.type.BasicTypeReference@73ca34e7
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.LocalDate -> org.hibernate.type.BasicTypeReference@73ca34e7
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration LocalTime -> org.hibernate.type.BasicTypeReference@4d98e41b
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.LocalTime -> org.hibernate.type.BasicTypeReference@4d98e41b
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetDateTime -> org.hibernate.type.BasicTypeReference@5ed5b321
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.OffsetDateTime -> org.hibernate.type.BasicTypeReference@5ed5b321
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetDateTimeWithTimezone -> org.hibernate.type.BasicTypeReference@5696c927
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetDateTimeWithoutTimezone -> org.hibernate.type.BasicTypeReference@7459a21e
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetTime -> org.hibernate.type.BasicTypeReference@7eeb38b2
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.OffsetTime -> org.hibernate.type.BasicTypeReference@7eeb38b2
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetTimeUtc -> org.hibernate.type.BasicTypeReference@d54d0f5
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetTimeWithTimezone -> org.hibernate.type.BasicTypeReference@6d6bff89
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetTimeWithoutTimezone -> org.hibernate.type.BasicTypeReference@541bf968
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration ZonedDateTime -> org.hibernate.type.BasicTypeReference@739265f1
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.ZonedDateTime -> org.hibernate.type.BasicTypeReference@739265f1
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration ZonedDateTimeWithTimezone -> org.hibernate.type.BasicTypeReference@58eac00e
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration ZonedDateTimeWithoutTimezone -> org.hibernate.type.BasicTypeReference@6acffb2d
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration date -> org.hibernate.type.BasicTypeReference@61149fa5
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Date -> org.hibernate.type.BasicTypeReference@61149fa5
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration time -> org.hibernate.type.BasicTypeReference@149c39b
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Time -> org.hibernate.type.BasicTypeReference@149c39b
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration timestamp -> org.hibernate.type.BasicTypeReference@f2d890c
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Timestamp -> org.hibernate.type.BasicTypeReference@f2d890c
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.Date -> org.hibernate.type.BasicTypeReference@f2d890c
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration calendar -> org.hibernate.type.BasicTypeReference@1a2e0d57
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.Calendar -> org.hibernate.type.BasicTypeReference@1a2e0d57
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.GregorianCalendar -> org.hibernate.type.BasicTypeReference@1a2e0d57
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration calendar_date -> org.hibernate.type.BasicTypeReference@5f025000
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration calendar_time -> org.hibernate.type.BasicTypeReference@10980560
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration instant -> org.hibernate.type.BasicTypeReference@739e8b96
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.Instant -> org.hibernate.type.BasicTypeReference@739e8b96
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration uuid -> org.hibernate.type.BasicTypeReference@19b07407
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.UUID -> org.hibernate.type.BasicTypeReference@19b07407
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration pg-uuid -> org.hibernate.type.BasicTypeReference@19b07407
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration uuid-binary -> org.hibernate.type.BasicTypeReference@54ffa561
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration uuid-char -> org.hibernate.type.BasicTypeReference@49c099b
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration class -> org.hibernate.type.BasicTypeReference@3d9f0a5
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Class -> org.hibernate.type.BasicTypeReference@3d9f0a5
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration currency -> org.hibernate.type.BasicTypeReference@1953bc95
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration Currency -> org.hibernate.type.BasicTypeReference@1953bc95
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.Currency -> org.hibernate.type.BasicTypeReference@1953bc95
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration locale -> org.hibernate.type.BasicTypeReference@30aec673
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.Locale -> org.hibernate.type.BasicTypeReference@30aec673
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration serializable -> org.hibernate.type.BasicTypeReference@549ac12c
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.io.Serializable -> org.hibernate.type.BasicTypeReference@549ac12c
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration timezone -> org.hibernate.type.BasicTypeReference@188a5fc2
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.TimeZone -> org.hibernate.type.BasicTypeReference@188a5fc2
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration ZoneOffset -> org.hibernate.type.BasicTypeReference@1cb9ef52
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.ZoneOffset -> org.hibernate.type.BasicTypeReference@1cb9ef52
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration url -> org.hibernate.type.BasicTypeReference@5a622fe8
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.net.URL -> org.hibernate.type.BasicTypeReference@5a622fe8
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration row_version -> org.hibernate.type.BasicTypeReference@58f31629
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration object -> org.hibernate.type.JavaObjectType@741741d0
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Object -> org.hibernate.type.JavaObjectType@741741d0
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration null -> org.hibernate.type.NullType@647b9364
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_date -> org.hibernate.type.BasicTypeReference@2b82254b
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_time -> org.hibernate.type.BasicTypeReference@3d6f549c
+2025-09-10T14:48:01.561+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_timestamp -> org.hibernate.type.BasicTypeReference@39090979
+2025-09-10T14:48:01.562+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_calendar -> org.hibernate.type.BasicTypeReference@3638ae1c
+2025-09-10T14:48:01.562+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_calendar_date -> org.hibernate.type.BasicTypeReference@c2a7ded
+2025-09-10T14:48:01.562+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_calendar_time -> org.hibernate.type.BasicTypeReference@4ba61340
+2025-09-10T14:48:01.562+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_binary -> org.hibernate.type.BasicTypeReference@3a95898c
+2025-09-10T14:48:01.562+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_serializable -> org.hibernate.type.BasicTypeReference@492e988c
+2025-09-10T14:48:01.562+08:00  INFO 46270 --- [todo-backend] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-10T14:48:01.563+08:00  INFO 46270 --- [todo-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-10T14:48:01.569+08:00  INFO 46270 --- [todo-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn8: url=jdbc:h2:mem:tododb user=SA
+2025-09-10T14:48:01.570+08:00  INFO 46270 --- [todo-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-10T14:48:01.572+08:00  WARN 46270 --- [todo-backend] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(NCharTypeDescriptor) replaced previous registration(CharTypeDescriptor)
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(NVarcharTypeDescriptor) replaced previous registration(VarcharTypeDescriptor)
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(LongNVarcharTypeDescriptor) replaced previous registration(LongVarcharTypeDescriptor)
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(NClobTypeDescriptor(DEFAULT)) replaced previous registration(ClobTypeDescriptor(DEFAULT))
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(2005, ClobTypeDescriptor(STREAM_BINDING)) replaced previous registration(ClobTypeDescriptor(DEFAULT))
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(TimestampUtcDescriptor) replaced previous registration(TimestampUtcDescriptor)
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration Duration -> basicType@20(java.time.Duration,2)
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.Duration -> basicType@20(java.time.Duration,2)
+2025-09-10T14:48:01.574+08:00 DEBUG 46270 --- [todo-backend] [           main] o.h.type.spi.TypeConfiguration$Scope     : Scoping TypeConfiguration [org.hibernate.type.spi.TypeConfiguration@27ffe1d6] to MetadataBuildingContext [org.hibernate.boot.internal.MetadataBuildingContextRootImpl@bb510b]
+2025-09-10T14:48:01.601+08:00  INFO 46270 --- [todo-backend] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-10T14:48:01.601+08:00 DEBUG 46270 --- [todo-backend] [           main] o.h.type.spi.TypeConfiguration$Scope     : Scoping TypeConfiguration [org.hibernate.type.spi.TypeConfiguration@27ffe1d6] to SessionFactoryImplementor [org.hibernate.internal.SessionFactoryImpl@6c8b680f]
+2025-09-10T14:48:01.601+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    drop table if exists categories cascade 
+Hibernate: 
+    drop table if exists categories cascade 
+2025-09-10T14:48:01.602+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    drop table if exists task_tags cascade 
+Hibernate: 
+    drop table if exists task_tags cascade 
+2025-09-10T14:48:01.602+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    drop table if exists tasks cascade 
+Hibernate: 
+    drop table if exists tasks cascade 
+2025-09-10T14:48:01.602+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    drop table if exists user_sessions cascade 
+Hibernate: 
+    drop table if exists user_sessions cascade 
+2025-09-10T14:48:01.602+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    drop table if exists users cascade 
+Hibernate: 
+    drop table if exists users cascade 
+2025-09-10T14:48:01.602+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    create table categories (
+        color varchar(7),
+        created_at timestamp(6) not null,
+        version bigint,
+        id uuid not null,
+        icon varchar(50),
+        name varchar(50) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table categories (
+        color varchar(7),
+        created_at timestamp(6) not null,
+        version bigint,
+        id uuid not null,
+        icon varchar(50),
+        name varchar(50) not null,
+        primary key (id)
+    )
+2025-09-10T14:48:01.603+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    create table task_tags (
+        task_id uuid not null,
+        tag varchar(255)
+    )
+Hibernate: 
+    create table task_tags (
+        task_id uuid not null,
+        tag varchar(255)
+    )
+2025-09-10T14:48:01.603+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    create table tasks (
+        priority integer not null,
+        created_at timestamp(6) not null,
+        due_date timestamp(6),
+        updated_at timestamp(6) not null,
+        version bigint,
+        category_id uuid,
+        id uuid not null,
+        user_id uuid not null,
+        title varchar(200) not null,
+        description TEXT,
+        status varchar(255) not null check (status in ('PENDING','IN_PROGRESS','COMPLETED')),
+        primary key (id)
+    )
+Hibernate: 
+    create table tasks (
+        priority integer not null,
+        created_at timestamp(6) not null,
+        due_date timestamp(6),
+        updated_at timestamp(6) not null,
+        version bigint,
+        category_id uuid,
+        id uuid not null,
+        user_id uuid not null,
+        title varchar(200) not null,
+        description TEXT,
+        status varchar(255) not null check (status in ('PENDING','IN_PROGRESS','COMPLETED')),
+        primary key (id)
+    )
+2025-09-10T14:48:01.603+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    create table user_sessions (
+        created_at timestamp(6) not null,
+        expires_at timestamp(6) not null,
+        user_id uuid not null,
+        id varchar(36) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table user_sessions (
+        created_at timestamp(6) not null,
+        expires_at timestamp(6) not null,
+        user_id uuid not null,
+        id varchar(36) not null,
+        primary key (id)
+    )
+2025-09-10T14:48:01.604+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    create table users (
+        created_at timestamp(6) not null,
+        updated_at timestamp(6) not null,
+        id uuid not null,
+        username varchar(50) not null unique,
+        email varchar(100) not null unique,
+        avatar_url varchar(255),
+        password_hash varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table users (
+        created_at timestamp(6) not null,
+        updated_at timestamp(6) not null,
+        id uuid not null,
+        username varchar(50) not null unique,
+        email varchar(100) not null unique,
+        avatar_url varchar(255),
+        password_hash varchar(255) not null,
+        primary key (id)
+    )
+2025-09-10T14:48:01.604+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    alter table if exists task_tags 
+       add constraint FK7xi1reghkj37gqwlr1ujxrxll 
+       foreign key (task_id) 
+       references tasks
+Hibernate: 
+    alter table if exists task_tags 
+       add constraint FK7xi1reghkj37gqwlr1ujxrxll 
+       foreign key (task_id) 
+       references tasks
+2025-09-10T14:48:01.605+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    alter table if exists tasks 
+       add constraint FK19nbrmutuqhlidppwns1wmfro 
+       foreign key (category_id) 
+       references categories
+Hibernate: 
+    alter table if exists tasks 
+       add constraint FK19nbrmutuqhlidppwns1wmfro 
+       foreign key (category_id) 
+       references categories
+2025-09-10T14:48:01.606+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    alter table if exists tasks 
+       add constraint FK6s1ob9k4ihi75xbxe2w0ylsdh 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists tasks 
+       add constraint FK6s1ob9k4ihi75xbxe2w0ylsdh 
+       foreign key (user_id) 
+       references users
+2025-09-10T14:48:01.606+08:00 DEBUG 46270 --- [todo-backend] [           main] org.hibernate.SQL                        : 
+    alter table if exists user_sessions 
+       add constraint FK8klxsgb8dcjjklmqebqp1twd5 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists user_sessions 
+       add constraint FK8klxsgb8dcjjklmqebqp1twd5 
+       foreign key (user_id) 
+       references users
+2025-09-10T14:48:01.607+08:00 TRACE 46270 --- [todo-backend] [           main] o.h.type.spi.TypeConfiguration$Scope     : Handling #sessionFactoryCreated from [org.hibernate.internal.SessionFactoryImpl@6c8b680f] for TypeConfiguration
+2025-09-10T14:48:01.607+08:00  INFO 46270 --- [todo-backend] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-10T14:48:01.772+08:00  WARN 46270 --- [todo-backend] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-10T14:48:01.788+08:00  WARN 46270 --- [todo-backend] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: bd167b92-3d73-4f49-9ffc-18a3cf84b786
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-09-10T14:48:01.893+08:00 DEBUG 46270 --- [todo-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 23 mappings in 'requestMappingHandlerMapping'
+2025-09-10T14:48:01.952+08:00 DEBUG 46270 --- [todo-backend] [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**, /swagger-ui*/*swagger-initializer.js, /swagger-ui*/**] in 'resourceHandlerMapping'
+2025-09-10T14:48:01.998+08:00  INFO 46270 --- [todo-backend] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+2025-09-10T14:48:02.017+08:00  INFO 46270 --- [todo-backend] [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5e5616f2, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4e71c196, org.springframework.security.web.context.SecurityContextHolderFilter@50ee7857, org.springframework.security.web.header.HeaderWriterFilter@18601f1e, org.springframework.web.filter.CorsFilter@20bc4c09, org.springframework.security.web.authentication.logout.LogoutFilter@2c9c7f4a, com.demo.todo.config.JwtAuthenticationFilter@15800a35, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@35a7c477, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2492f6fb, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@753cc26d, org.springframework.security.web.session.SessionManagementFilter@51a94f7f, org.springframework.security.web.access.ExceptionTranslationFilter@62041e5f, org.springframework.security.web.access.intercept.AuthorizationFilter@4eb3dacc]
+2025-09-10T14:48:02.110+08:00 DEBUG 46270 --- [todo-backend] [           main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-09-10T14:48:02.125+08:00 DEBUG 46270 --- [todo-backend] [           main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-09-10T14:48:02.223+08:00  INFO 46270 --- [todo-backend] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:tododb'
+2025-09-10T14:48:02.256+08:00  INFO 46270 --- [todo-backend] [           main] com.demo.todo.AppTest                    : Started AppTest in 1.099 seconds (process running for 3.008)
+]]></system-out>
+  </testcase>
+  <testcase name="contextLoads" classname="com.demo.todo.AppTest" time="0.001"/>
+</testsuite>

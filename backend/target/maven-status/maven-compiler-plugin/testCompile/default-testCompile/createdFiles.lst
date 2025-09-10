@@ -1,0 +1,5 @@
+com/demo/todo/repository/CategoryRepositoryTest.class
+com/demo/todo/repository/TaskRepositoryTest.class
+com/demo/todo/service/AuthServiceTest.class
+com/demo/todo/AppTest.class
+com/demo/todo/repository/UserRepositoryTest.class
