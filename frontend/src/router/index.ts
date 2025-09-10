@@ -65,6 +65,12 @@ const router = createRouter({
       meta: { requiresAuth: true }
     },
     {
+      path: '/demo/multi-platform',
+      name: 'multi-platform-demo',
+      component: () => import('@/views/MultiPlatformDemo.vue'),
+      meta: { requiresAuth: false, title: '多端适配演示' }
+    },
+    {
       // 404页面
       path: '/:pathMatch(.*)*',
       name: 'not-found',

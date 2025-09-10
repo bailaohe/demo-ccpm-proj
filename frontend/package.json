@@ -8,13 +8,19 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:h5": "cross-env PLATFORM=h5 vite",
+    "dev:mp-wechat": "cross-env PLATFORM=mp-wechat vite",
     "build": "run-p type-check \"build-only {@}\" --",
+    "build:h5": "cross-env PLATFORM=h5 npm run build-only",
+    "build:mp-wechat": "cross-env PLATFORM=mp-wechat npm run build-only",
+    "build:all": "npm run build:h5 && npm run build:mp-wechat",
     "preview": "vite preview",
     "build-only": "npm run generate-icons && vite build",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
     "format": "prettier --write src/",
-    "generate-icons": "node generate-icons.js"
+    "generate-icons": "node generate-icons.js",
+    "postbuild:mp-wechat": "node scripts/post-build-mp.js"
   },
   "dependencies": {
     "axios": "^1.11.0",
@@ -35,6 +41,7 @@
     "@vue/eslint-config-typescript": "^14.6.0",
     "@vue/tsconfig": "^0.7.0",
     "autoprefixer": "^10.4.21",
+    "cross-env": "^7.0.3",
     "eslint": "^9.31.0",
     "eslint-plugin-vue": "~10.3.0",
     "jiti": "^2.4.2",

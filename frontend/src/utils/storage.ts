@@ -1,14 +1,15 @@
+import { unifiedStorage } from './unified-storage'
+
 /**
- * 本地存储工具类
+ * 本地存储工具类（向后兼容）
  */
 class Storage {
   /**
    * 设置存储项
    */
-  setItem<T>(key: string, value: T): void {
+  async setItem<T>(key: string, value: T): Promise<void> {
     try {
-      const serializedValue = JSON.stringify(value)
-      localStorage.setItem(key, serializedValue)
+      await unifiedStorage.setItem(key, value)
     } catch (error) {
       console.error(`设置存储项失败: ${key}`, error)
     }
@@ -17,13 +18,9 @@ class Storage {
   /**
    * 获取存储项
    */
-  getItem<T>(key: string, defaultValue?: T): T | null {
+  async getItem<T>(key: string, defaultValue?: T): Promise<T | null> {
     try {
-      const item = localStorage.getItem(key)
-      if (item === null) {
-        return defaultValue || null
-      }
-      return JSON.parse(item)
+      return await unifiedStorage.getItem(key, defaultValue)
     } catch (error) {
       console.error(`获取存储项失败: ${key}`, error)
       return defaultValue || null
@@ -33,9 +30,9 @@ class Storage {
   /**
    * 移除存储项
    */
-  removeItem(key: string): void {
+  async removeItem(key: string): Promise<void> {
     try {
-      localStorage.removeItem(key)
+      await unifiedStorage.removeItem(key)
     } catch (error) {
       console.error(`移除存储项失败: ${key}`, error)
     }
@@ -44,9 +41,9 @@ class Storage {
   /**
    * 清除所有存储项
    */
-  clear(): void {
+  async clear(): Promise<void> {
     try {
-      localStorage.clear()
+      await unifiedStorage.clear()
     } catch (error) {
       console.error('清除存储失败', error)
     }
@@ -55,16 +52,16 @@ class Storage {
   /**
    * 检查存储项是否存在
    */
-  hasItem(key: string): boolean {
-    return localStorage.getItem(key) !== null
+  async hasItem(key: string): Promise<boolean> {
+    return await unifiedStorage.hasItem(key)
   }
 
   /**
    * 获取所有键名
    */
-  keys(): string[] {
+  async keys(): Promise<string[]> {
     try {
-      return Object.keys(localStorage)
+      return await unifiedStorage.keys()
     } catch (error) {
       console.error('获取存储键名失败', error)
       return []
@@ -74,19 +71,25 @@ class Storage {
   /**
    * 获取存储大小（字节）
    */
-  getSize(): number {
+  async getSize(): Promise<number> {
     try {
-      let total = 0
-      for (const key in localStorage) {
-        if (localStorage.hasOwnProperty(key)) {
-          total += localStorage[key].length + key.length
-        }
-      }
-      return total
+      return await unifiedStorage.getSize()
     } catch (error) {
       console.error('计算存储大小失败', error)
       return 0
     }
+  }
+
+  // 同步方法（为了向后兼容，但不推荐使用）
+  setItemSync<T>(key: string, value: T): void {
+    console.warn('setItemSync is deprecated, use setItem instead')
+    this.setItem(key, value)
+  }
+
+  getItemSync<T>(key: string, defaultValue?: T): T | null {
+    console.warn('getItemSync is deprecated, use getItem instead')
+    // 这里只能返回默认值，因为异步操作无法同步返回
+    return defaultValue || null
   }
 }
 

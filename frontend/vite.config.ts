@@ -1,5 +1,4 @@
 import { fileURLToPath, URL } from 'node:url'
-
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
@@ -7,12 +6,47 @@ import { VitePWA } from 'vite-plugin-pwa'
 import autoprefixer from 'autoprefixer'
 import pxtorem from 'postcss-pxtorem'
 
+// 获取构建平台
+const platform = process.env.PLATFORM || 'h5'
+
+// 平台特定配置
+const platformConfig = {
+  h5: {
+    outDir: 'dist/h5',
+    base: '/',
+    target: 'es2015'
+  },
+  'mp-wechat': {
+    outDir: 'dist/mp-wechat',
+    base: './',
+    target: 'es6'
+  }
+}
+
+const currentPlatformConfig = platformConfig[platform as keyof typeof platformConfig] || platformConfig.h5
+
 // https://vite.dev/config/
 export default defineConfig({
+  base: currentPlatformConfig.base,
+  build: {
+    outDir: currentPlatformConfig.outDir,
+    target: currentPlatformConfig.target,
+    // 小程序环境禁用代码分割
+    rollupOptions: platform === 'mp-wechat' ? {
+      output: {
+        manualChunks: undefined
+      }
+    } : undefined
+  },
+  define: {
+    __PLATFORM__: JSON.stringify(platform)
+  },
   plugins: [
     vue(),
-    vueDevTools(),
-    VitePWA({
+    // 小程序环境不使用devtools
+    ...(platform === 'h5' ? [vueDevTools()] : []),
+    // 只有H5环境才启用PWA
+    ...(platform === 'h5' ? [VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
@@ -109,7 +143,7 @@ export default defineConfig({
       devOptions: {
         enabled: true
       }
-    })
+    })] : [])
   ],
   resolve: {
     alias: {

@@ -6,10 +6,12 @@ import com.demo.todo.dto.UserDto;
 import com.demo.todo.entity.Category;
 import com.demo.todo.entity.Task;
 import com.demo.todo.entity.User;
+import org.springframework.stereotype.Component;
 
 /**
  * 实体和DTO转换工具类
  */
+@Component
 public class DtoConverter {
 
     /**
@@ -30,6 +32,13 @@ public class DtoConverter {
     }
 
     /**
+     * 将User实体转换为UserDto（实例方法）
+     */
+    public UserDto convertToUserDto(User user) {
+        return toUserDto(user);
+    }
+
+    /**
      * 将Category实体转换为CategoryDto
      */
     public static CategoryDto toCategoryDto(Category category) {
@@ -43,6 +52,13 @@ public class DtoConverter {
             category.getIcon(),
             category.getCreatedAt()
         );
+    }
+
+    /**
+     * 将Category实体转换为CategoryDto（实例方法）
+     */
+    public CategoryDto convertToCategoryDto(Category category) {
+        return toCategoryDto(category);
     }
 
     /**
@@ -64,5 +80,12 @@ public class DtoConverter {
             task.getCreatedAt(),
             task.getUpdatedAt()
         );
+    }
+
+    /**
+     * 将Task实体转换为TaskDto（实例方法）
+     */
+    public TaskDto convertToTaskDto(Task task) {
+        return toTaskDto(task);
     }
 }

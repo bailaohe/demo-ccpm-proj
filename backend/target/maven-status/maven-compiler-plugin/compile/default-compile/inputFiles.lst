@@ -1,5 +1,6 @@
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/dto/CategoryDto.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/repository/CategoryRepository.java
+/Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/dto/response/SyncResponse.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/dto/UserDto.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/repository/UserSessionRepository.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/controller/CategoryController.java
@@ -11,6 +12,7 @@
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/repository/TaskRepository.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/util/JwtUtil.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/controller/AuthController.java
+/Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/service/SyncService.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/dto/TaskDto.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/exception/ResourceNotFoundException.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/entity/User.java
@@ -27,8 +29,10 @@
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/enums/TaskStatus.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/App.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/repository/UserRepository.java
+/Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/controller/SyncController.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/util/DtoConverter.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/service/UserService.java
+/Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/dto/request/SyncRequest.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/dto/request/CreateTaskRequest.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/config/SecurityConfig.java
 /Users/baihe/demo-ccpm-proj/backend/src/main/java/com/demo/todo/controller/TaskController.java
