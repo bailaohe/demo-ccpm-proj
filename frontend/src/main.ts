@@ -12,6 +12,9 @@ import router from './router'
 // 移动端适配
 import { setRootPixel } from './utils/rem'
 
+// 主题管理
+import { themeManager } from './utils/theme'
+
 // 创建应用实例
 const app = createApp(App)
 
@@ -27,6 +30,9 @@ import { useAppStore } from './stores/app'
 
 // 设置根字体大小用于rem适配
 setRootPixel()
+
+// 初始化主题管理器
+// 主题管理器在构造函数中会自动加载保存的主题
 
 // 应用挂载后初始化
 app.mount('#app')
