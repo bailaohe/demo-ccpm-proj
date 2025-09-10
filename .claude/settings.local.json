@@ -1,39 +1,19 @@
 {
   "permissions": {
     "allow": [
-      "Bash(bash .claude/scripts/test-and-log.sh:*)",
-      "Bash(.claude/scripts/test-and-log.sh:*)",
-      "Bash(bash .claude/scripts/pm/*)",
-      "Bash(.claude/scripts/pm/*)",
-
-      "Bash(cat *)",
-      "Bash(cat:*)",
-      "Bash(composer *)",
-      "Bash(fi)",
-      "Bash(find *)",
-      "Bash(gh *)",
-      "Bash(git *)",
-      "Bash(grep *)",
-      "Bash(kill:*)",
-      "Bash(ln:*)",
-      "Bash(ls *)",
-      "Bash(mv *)",
-      "Bash(npm *)",
-      "Bash(npx *)",
-      "Bash(pnpm *)",
-      "Bash(pytest *)",
-      "Bash(python *)",
-      "Bash(rm *)",
-      "Bash(ruff check *)",
-      "Bash(ruff check:*)",
-      "Bash(sed *)",
-      "Bash(sed:*)",
-      "Bash(then)",
-      "Bash(touch *)",
-      "Bash(tree *)",
-      "List(**)",
-      "WebFetch(domain:github.com)",
-      "WebSearch"
-    ]
+      "Read(//Users/baihe/epic-生成一个待办事项的H5应用/.claude/epics/生成一个待办事项的H5应用/**)",
+      "Bash(grep:*)",
+      "Bash(jenv versions:*)",
+      "Bash(jenv local:*)",
+      "Bash(java:*)",
+      "Bash(tree:*)",
+      "Bash(mvn test:*)",
+      "Bash(mvn clean:*)",
+      "Bash(curl:*)",
+      "Bash(mvn package:*)",
+      "Bash(mvn spring-boot:run:*)"
+    ],
+    "deny": [],
+    "ask": []
   }
 }
