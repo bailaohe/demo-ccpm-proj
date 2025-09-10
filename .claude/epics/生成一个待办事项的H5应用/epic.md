@@ -4,7 +4,7 @@ status: backlog
 created: 2025-09-10T02:49:29Z
 progress: 0%
 prd: .claude/prds/生成一个待办事项的H5应用.md
-github: [Will be updated when synced to GitHub]
+github: https://github.com/bailaohe/demo-ccpm-proj/issues/1
 ---
 
 # Epic: 生成一个待办事项的H5应用
@@ -234,18 +234,19 @@ sync_logs (
 - **总缓冲时间**: 30% (约12天)
 
 ## Tasks Created
-- [ ] 001.md - 项目脚手架和开发环境搭建 (parallel: false)
-- [ ] 002.md - 数据库设计和后端API开发 (parallel: true)
-- [ ] 003.md - 前端Vue3应用初始化和核心组件开发 (parallel: true)
-- [ ] 004.md - 本地存储和离线功能实现 (parallel: false)
-- [ ] 005.md - 数据同步机制和冲突解决 (parallel: false)
-- [ ] 006.md - 用户界面优化和交互体验 (parallel: true)
-- [ ] 007.md - 进度统计和数据可视化 (parallel: true)
-- [ ] 008.md - 微信小程序适配和多端兼容 (parallel: false)
-- [ ] 009.md - 测试和质量保证 (parallel: true)
-- [ ] 010.md - 部署上线和文档完善 (parallel: false)
+- [ ] #10 - 测试和质量保证 (parallel: true  # 可以与开发任务部分并行执行)
+- [ ] #11 - 部署上线和文档完善
+Deploy to Production (parallel: false  # 必须在所有其他任务完成后执行)
+- [ ] #2 - 项目脚手架和开发环境搭建 (parallel: false)
+- [ ] #3 - 数据库设计和后端API开发 (parallel: false)
+- [ ] #4 - 前端Vue3应用初始化和核心组件开发 (parallel: true)
+- [ ] #5 - 本地存储和离线功能实现 (parallel: false)
+- [ ] #6 - 数据同步机制和冲突解决 (parallel: false)
+- [ ] #7 - 用户界面优化和交互体验 (parallel: true)
+- [ ] #8 - PWA功能和离线体验优化 (parallel: true  # 可以与其他优化任务并行执行)
+- [ ] #9 - 微信小程序适配和多端兼容 (parallel: false  # 需要核心功能完成后才能开始适配)
 
-总任务数: 10
-并行任务: 5
-顺序任务: 5
+总任务数:       10个
+并行任务:        4个
+顺序任务: 6个
 预估总工时: 24天 (约300-400人时)
