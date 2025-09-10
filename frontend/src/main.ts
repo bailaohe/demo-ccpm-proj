@@ -12,12 +12,31 @@ import router from './router'
 // 移动端适配
 import { setRootPixel } from './utils/rem'
 
+// 创建应用实例
 const app = createApp(App)
 
-app.use(createPinia())
+// 创建pinia实例
+const pinia = createPinia()
+
+app.use(pinia)
 app.use(router)
+
+// 初始化应用设置
+import { useAuthStore } from './stores/auth'
+import { useAppStore } from './stores/app'
 
 // 设置根字体大小用于rem适配
 setRootPixel()
 
+// 应用挂载后初始化
 app.mount('#app')
+
+// 初始化应用状态
+const authStore = useAuthStore()
+const appStore = useAppStore()
+
+// 初始化用户认证状态
+authStore.initUser()
+
+// 初始化应用设置
+appStore.initApp()
