@@ -18,8 +18,14 @@
       <slot name="title" />
     </template>
     
-    <template #right v-if="$slots.right">
-      <slot name="right" />
+    <template #right>
+      <div class="header-right">
+        <!-- 网络状态指示器 -->
+        <NetworkStatus v-if="showNetworkStatus" />
+        
+        <!-- 右侧插槽内容 -->
+        <slot name="right" />
+      </div>
     </template>
   </van-nav-bar>
 </template>
@@ -27,12 +33,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import NetworkStatus from '@/components/NetworkStatus.vue'
 
 interface Props {
   title?: string
   leftText?: string
   rightText?: string
   showBackButton?: boolean
+  showNetworkStatus?: boolean
   fixed?: boolean
   placeholder?: boolean
   zIndex?: number
@@ -48,6 +56,7 @@ const props = withDefaults(defineProps<Props>(), {
   leftText: '',
   rightText: '',
   showBackButton: false,
+  showNetworkStatus: true,
   fixed: true,
   placeholder: true,
   zIndex: 1
@@ -72,5 +81,11 @@ const handleRightClick = () => {
 .van-nav-bar {
   background-color: var(--van-nav-bar-background);
   color: var(--van-nav-bar-text-color);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 </style>

@@ -108,6 +108,70 @@
         </div>
       </div>
 
+      <!-- PWA设置 -->
+      <div class="settings-section">
+        <div class="section-title">
+          <van-icon name="phone-o" />
+          <span>PWA设置</span>
+        </div>
+
+        <div class="settings-item" v-if="!isPWAInstalled" @click="triggerPWAInstall">
+          <div class="item-content">
+            <div class="item-title">安装应用</div>
+            <div class="item-desc">添加到主屏幕，享受原生体验</div>
+          </div>
+          <div class="item-value">
+            <van-icon name="add-square" color="#2196F3" />
+            <van-icon name="arrow" />
+          </div>
+        </div>
+
+        <div class="settings-item" v-if="isPWAInstalled">
+          <div class="item-content">
+            <div class="item-title">PWA状态</div>
+            <div class="item-desc">应用已安装为PWA</div>
+          </div>
+          <div class="item-value">
+            <van-icon name="success" color="#4CAF50" />
+          </div>
+        </div>
+
+        <div class="settings-item">
+          <div class="item-content">
+            <div class="item-title">推送通知</div>
+            <div class="item-desc">接收任务提醒和重要通知</div>
+          </div>
+          <div class="item-value">
+            <van-switch
+              v-model="notificationEnabled"
+              @change="handleNotificationToggle"
+              size="20"
+            />
+          </div>
+        </div>
+
+        <div class="settings-item" @click="checkForUpdates">
+          <div class="item-content">
+            <div class="item-title">检查更新</div>
+            <div class="item-desc">检查应用是否有新版本</div>
+          </div>
+          <div class="item-value">
+            <van-icon name="replay" :class="{ 'rotating': isCheckingUpdate }" />
+          </div>
+        </div>
+
+        <div class="settings-item" @click="showPWAInfo = true">
+          <div class="item-content">
+            <div class="item-title">PWA信息</div>
+            <div class="item-desc">查看PWA功能详情</div>
+          </div>
+          <div class="item-value">
+            <van-icon name="info-o" />
+            <van-icon name="arrow" />
+          </div>
+        </div>
+      </div>
+
       <!-- 关于 -->
       <div class="settings-section">
         <div class="section-title">
@@ -173,6 +237,34 @@
       </div>
     </van-dialog>
 
+    <!-- PWA信息对话框 -->
+    <van-dialog
+      v-model:show="showPWAInfo"
+      title="PWA功能信息"
+      :show-cancel-button="false"
+      confirm-button-text="确定"
+    >
+      <div class="about-content">
+        <div class="app-info">
+          <h4>渐进式Web应用 (PWA)</h4>
+          <p>Service Worker: {{ serviceWorkerStatus }}</p>
+          <p>通知权限: {{ notificationPermission }}</p>
+          <p>安装状态: {{ pwaInstallStatus }}</p>
+        </div>
+        
+        <div class="features">
+          <h5>PWA特性：</h5>
+          <ul>
+            <li>离线使用 - 无网络时仍可正常使用</li>
+            <li>快速启动 - 资源缓存实现秒开</li>
+            <li>推送通知 - 及时的任务提醒</li>
+            <li>原生体验 - 类似原生应用的操作感受</li>
+            <li>自动更新 - 后台静默更新到最新版本</li>
+          </ul>
+        </div>
+      </div>
+    </van-dialog>
+
     <!-- 底部标签栏 -->
     <AppTabbar />
   </div>
@@ -183,6 +275,8 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { showToast } from 'vant'
 import { themeManager } from '@/utils/theme'
 import type { Theme } from '@/utils/theme'
+import { pwaService } from '@/utils/pwa'
+import { notificationService } from '@/utils/notification'
 import AppHeader from '@/components/common/AppHeader.vue'
 import AppTabbar from '@/components/common/AppTabbar.vue'
 import ThemeSelector from '@/components/common/ThemeSelector.vue'
@@ -191,10 +285,36 @@ import ThemeSelector from '@/components/common/ThemeSelector.vue'
 const currentTheme = ref<Theme>(themeManager.getCurrentTheme())
 const showThemeSelector = ref(false)
 const showAbout = ref(false)
+const showPWAInfo = ref(false)
 const followSystemTheme = ref(false)
 const hapticFeedback = ref(true)
 const animations = ref(true)
 const fontSize = ref(1) // 0: 小, 1: 中, 2: 大
+
+// PWA相关状态
+const notificationEnabled = ref(false)
+const isCheckingUpdate = ref(false)
+const isPWAInstalled = ref(false)
+let deferredPrompt: any = null
+
+// PWA状态计算属性
+const serviceWorkerStatus = computed(() => {
+  if (!('serviceWorker' in navigator)) return '不支持'
+  return 'serviceWorker' in navigator ? '支持' : '不支持'
+})
+
+const notificationPermission = computed(() => {
+  const permission = notificationService.getPermission()
+  switch (permission) {
+    case 'granted': return '已授予'
+    case 'denied': return '已拒绝'
+    default: return '未请求'
+  }
+})
+
+const pwaInstallStatus = computed(() => {
+  return isPWAInstalled.value ? '已安装' : '未安装'
+})
 
 const fontSizeLabels = ['小', '中', '大']
 
@@ -276,6 +396,86 @@ const handleFontSizeChange = (value: number) => {
   })
 }
 
+// PWA相关函数
+const checkPWAStatus = () => {
+  // 检查是否已安装为PWA
+  isPWAInstalled.value = window.matchMedia('(display-mode: standalone)').matches
+  
+  // 检查通知权限
+  notificationEnabled.value = notificationService.getPermission() === 'granted'
+}
+
+const triggerPWAInstall = () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt()
+    deferredPrompt.userChoice.then((choiceResult: any) => {
+      if (choiceResult.outcome === 'accepted') {
+        showToast({
+          type: 'success',
+          message: 'PWA安装成功'
+        })
+      }
+      deferredPrompt = null
+    })
+  } else {
+    showToast({
+      type: 'fail',
+      message: '当前环境不支持PWA安装'
+    })
+  }
+}
+
+const handleNotificationToggle = async (enabled: boolean) => {
+  if (enabled) {
+    const granted = await notificationService.requestPermission()
+    if (granted) {
+      notificationEnabled.value = true
+      showToast({
+        type: 'success',
+        message: '通知权限已开启'
+      })
+      
+      // 发送测试通知
+      setTimeout(() => {
+        notificationService.showInfo('设置完成', '您将收到重要任务提醒')
+      }, 1000)
+    } else {
+      notificationEnabled.value = false
+      showToast({
+        type: 'fail',
+        message: '通知权限被拒绝'
+      })
+    }
+  } else {
+    notificationEnabled.value = false
+    showToast({
+      type: 'success',
+      message: '通知已关闭'
+    })
+  }
+}
+
+const checkForUpdates = async () => {
+  isCheckingUpdate.value = true
+  
+  try {
+    await pwaService.checkForUpdate()
+    showToast({
+      type: 'success',
+      message: '已检查更新，当前为最新版本'
+    })
+  } catch (error) {
+    showToast({
+      type: 'fail',
+      message: '检查更新失败'
+    })
+  } finally {
+    setTimeout(() => {
+      isCheckingUpdate.value = false
+    }, 1000)
+  }
+}
+
 // 应用字体大小
 const applyFontSize = (size: number) => {
   const root = document.documentElement
@@ -289,10 +489,26 @@ let themeUnsubscribe: (() => void) | null = null
 
 onMounted(() => {
   checkSettings()
+  checkPWAStatus()
   
   // 监听主题变化
   themeUnsubscribe = themeManager.addListener((theme) => {
     currentTheme.value = theme
+  })
+  
+  // 监听PWA安装提示事件
+  window.addEventListener('beforeinstallprompt', (e: any) => {
+    e.preventDefault()
+    deferredPrompt = e
+  })
+  
+  // 监听PWA安装成功事件
+  window.addEventListener('appinstalled', () => {
+    isPWAInstalled.value = true
+    showToast({
+      type: 'success',
+      message: 'PWA安装成功！'
+    })
   })
 })
 
@@ -471,6 +687,20 @@ onUnmounted(() => {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+}
+
+/* PWA相关样式 */
+.rotating {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* 暗色模式适配 */

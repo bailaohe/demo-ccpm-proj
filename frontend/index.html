@@ -5,10 +5,53 @@
     <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
     <meta name="format-detection" content="telephone=no">
+    
+    <!-- PWA相关Meta标签 -->
+    <meta name="application-name" content="待办事项">
+    <meta name="description" content="Local First待办事项管理应用，支持离线使用和数据同步">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="待办事项">
+    <meta name="msapplication-TileColor" content="#2196F3">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- Safari Pinned Tab -->
+    <link rel="mask-icon" href="/masked-icon.svg" color="#2196F3">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.webmanifest">
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="/icons/icon-192x192.png" as="image" type="image/png">
+    
     <title>待办事项</title>
   </head>
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
+    
+    <!-- 离线检测脚本 -->
+    <script>
+      // 检测离线状态并提供回退
+      if (!navigator.onLine) {
+        document.addEventListener('DOMContentLoaded', function() {
+          const app = document.getElementById('app');
+          if (app && !app.hasChildNodes()) {
+            // 如果应用没有加载，显示离线提示
+            setTimeout(() => {
+              if (!app.hasChildNodes()) {
+                window.location.href = '/offline.html';
+              }
+            }, 3000);
+          }
+        });
+      }
+    </script>
   </body>
 </html>

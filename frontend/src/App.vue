@@ -7,11 +7,33 @@
     
     <!-- 全局Dialog -->
     <van-dialog />
+    
+    <!-- PWA相关组件 -->
+    <PWAInstallPrompt />
+    <PWAUpdatePrompt />
   </div>
 </template>
 
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
+import { onMounted } from 'vue'
+import PWAInstallPrompt from '@/components/PWAInstallPrompt.vue'
+import PWAUpdatePrompt from '@/components/PWAUpdatePrompt.vue'
+import { pwaService } from '@/utils/pwa'
+import { notificationService } from '@/utils/notification'
+
+onMounted(() => {
+  // 注册Service Worker
+  pwaService.register()
+  
+  // 请求通知权限（延迟请求，避免打扰用户）
+  setTimeout(async () => {
+    const granted = await notificationService.requestPermission()
+    if (granted) {
+      console.log('通知权限已授予')
+    }
+  }, 5000) // 5秒后请求通知权限
+})
 </script>
 
 <style>

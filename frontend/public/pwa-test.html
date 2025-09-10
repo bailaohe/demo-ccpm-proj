@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA测试页面 - 待办事项</title>
+    
+    <!-- PWA相关Meta标签 -->
+    <meta name="application-name" content="待办事项">
+    <meta name="description" content="Local First待办事项管理应用，支持离线使用和数据同步">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="待办事项">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    
+    <!-- Safari Pinned Tab -->
+    <link rel="mask-icon" href="/masked-icon.svg" color="#2196F3">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.webmanifest">
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+        
+        h1, h2 {
+            margin-top: 0;
+        }
+        
+        .test-section {
+            margin: 20px 0;
+        }
+        
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 8px 8px 8px 0;
+            font-size: 14px;
+        }
+        
+        button:hover {
+            background: #1976D2;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .status.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4CAF50;
+        }
+        
+        .status.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #F44336;
+        }
+        
+        .status.info {
+            background: rgba(33, 150, 243, 0.2);
+            border: 1px solid #2196F3;
+        }
+        
+        .network-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .network-indicator.online {
+            background: #4CAF50;
+        }
+        
+        .network-indicator.offline {
+            background: #F44336;
+        }
+        
+        .pwa-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 PWA功能测试</h1>
+        
+        <div class="test-section">
+            <h2>网络状态</h2>
+            <div id="networkStatus">
+                <span class="network-indicator" id="networkIndicator"></span>
+                <span id="networkText"></span>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Service Worker</h2>
+            <div id="swStatus" class="status info">检查Service Worker状态...</div>
+            <button onclick="registerServiceWorker()">注册Service Worker</button>
+            <button onclick="checkSWStatus()">检查状态</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>推送通知</h2>
+            <div id="notificationStatus" class="status info">通知权限未请求</div>
+            <button onclick="requestNotification()">请求通知权限</button>
+            <button onclick="showTestNotification()" id="notifyBtn" disabled>发送测试通知</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>离线缓存</h2>
+            <div id="cacheStatus" class="status info">缓存状态未知</div>
+            <button onclick="testCache()">测试缓存</button>
+            <button onclick="clearCache()">清除缓存</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>PWA安装</h2>
+            <div id="installStatus" class="status info">等待安装提示...</div>
+            <button onclick="triggerInstall()" id="installBtn" disabled>安装应用</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h2>PWA功能特性</h2>
+        <div class="pwa-features">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>快速启动</h3>
+                <p>应用缓存后可离线快速启动</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>原生体验</h3>
+                <p>全屏显示，隐藏浏览器UI</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>推送通知</h3>
+                <p>支持后台推送通知提醒</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3>离线使用</h3>
+                <p>核心功能可在离线状态使用</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let deferredPrompt;
+        
+        // 更新网络状态
+        function updateNetworkStatus() {
+            const indicator = document.getElementById('networkIndicator');
+            const text = document.getElementById('networkText');
+            
+            if (navigator.onLine) {
+                indicator.className = 'network-indicator online';
+                text.textContent = '在线';
+            } else {
+                indicator.className = 'network-indicator offline';
+                text.textContent = '离线';
+            }
+        }
+        
+        // 注册Service Worker
+        async function registerServiceWorker() {
+            const status = document.getElementById('swStatus');
+            
+            if ('serviceWorker' in navigator) {
+                try {
+                    const registration = await navigator.serviceWorker.register('/sw.js');
+                    status.className = 'status success';
+                    status.textContent = `Service Worker注册成功: ${registration.scope}`;
+                } catch (error) {
+                    status.className = 'status error';
+                    status.textContent = `Service Worker注册失败: ${error.message}`;
+                }
+            } else {
+                status.className = 'status error';
+                status.textContent = '浏览器不支持Service Worker';
+            }
+        }
+        
+        // 检查Service Worker状态
+        async function checkSWStatus() {
+            const status = document.getElementById('swStatus');
+            
+            if ('serviceWorker' in navigator) {
+                const registration = await navigator.serviceWorker.getRegistration();
+                if (registration) {
+                    status.className = 'status success';
+                    status.textContent = `Service Worker已注册 (状态: ${registration.active ? '活跃' : '未激活'})`;
+                } else {
+                    status.className = 'status info';
+                    status.textContent = 'Service Worker未注册';
+                }
+            }
+        }
+        
+        // 请求通知权限
+        async function requestNotification() {
+            const status = document.getElementById('notificationStatus');
+            const btn = document.getElementById('notifyBtn');
+            
+            if ('Notification' in window) {
+                const permission = await Notification.requestPermission();
+                
+                if (permission === 'granted') {
+                    status.className = 'status success';
+                    status.textContent = '通知权限已授予';
+                    btn.disabled = false;
+                } else {
+                    status.className = 'status error';
+                    status.textContent = '通知权限被拒绝';
+                }
+            } else {
+                status.className = 'status error';
+                status.textContent = '浏览器不支持通知';
+            }
+        }
+        
+        // 发送测试通知
+        function showTestNotification() {
+            if (Notification.permission === 'granted') {
+                new Notification('PWA测试通知', {
+                    body: '这是一个测试通知，PWA功能正常工作！',
+                    icon: '/icons/icon-192x192.png',
+                    tag: 'pwa-test'
+                });
+            }
+        }
+        
+        // 测试缓存
+        async function testCache() {
+            const status = document.getElementById('cacheStatus');
+            
+            if ('caches' in window) {
+                try {
+                    const cacheNames = await caches.keys();
+                    status.className = 'status success';
+                    status.textContent = `发现 ${cacheNames.length} 个缓存: ${cacheNames.join(', ')}`;
+                } catch (error) {
+                    status.className = 'status error';
+                    status.textContent = `缓存检查失败: ${error.message}`;
+                }
+            } else {
+                status.className = 'status error';
+                status.textContent = '浏览器不支持Cache API';
+            }
+        }
+        
+        // 清除缓存
+        async function clearCache() {
+            const status = document.getElementById('cacheStatus');
+            
+            if ('caches' in window) {
+                try {
+                    const cacheNames = await caches.keys();
+                    await Promise.all(cacheNames.map(name => caches.delete(name)));
+                    status.className = 'status success';
+                    status.textContent = '所有缓存已清除';
+                } catch (error) {
+                    status.className = 'status error';
+                    status.textContent = `缓存清除失败: ${error.message}`;
+                }
+            }
+        }
+        
+        // 触发安装
+        function triggerInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    const status = document.getElementById('installStatus');
+                    if (choiceResult.outcome === 'accepted') {
+                        status.className = 'status success';
+                        status.textContent = '用户接受了安装';
+                    } else {
+                        status.className = 'status info';
+                        status.textContent = '用户取消了安装';
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+        
+        // 事件监听
+        window.addEventListener('online', updateNetworkStatus);
+        window.addEventListener('offline', updateNetworkStatus);
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            const status = document.getElementById('installStatus');
+            const btn = document.getElementById('installBtn');
+            
+            status.className = 'status success';
+            status.textContent = '应用可以安装';
+            btn.disabled = false;
+        });
+        
+        window.addEventListener('appinstalled', () => {
+            const status = document.getElementById('installStatus');
+            status.className = 'status success';
+            status.textContent = 'PWA安装成功！';
+            deferredPrompt = null;
+        });
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNetworkStatus();
+            checkSWStatus();
+            
+            // 检查通知权限
+            if ('Notification' in window) {
+                const status = document.getElementById('notificationStatus');
+                const btn = document.getElementById('notifyBtn');
+                
+                if (Notification.permission === 'granted') {
+                    status.className = 'status success';
+                    status.textContent = '通知权限已授予';
+                    btn.disabled = false;
+                } else if (Notification.permission === 'denied') {
+                    status.className = 'status error';
+                    status.textContent = '通知权限被拒绝';
+                }
+            }
+            
+            // 检查是否已安装为PWA
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                const status = document.getElementById('installStatus');
+                status.className = 'status success';
+                status.textContent = '应用已作为PWA运行';
+            }
+        });
+    </script>
+</body>
+</html>

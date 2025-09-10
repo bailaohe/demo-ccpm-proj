@@ -10,6 +10,7 @@ import type {
   SyncMetadata,
   LocalStorageStats
 } from '@/types/local'
+import type { ConflictItem } from '@/types/sync'
 
 export class LocalDatabase extends Dexie {
   // 表定义
@@ -18,6 +19,7 @@ export class LocalDatabase extends Dexie {
   offlineOperations!: Table<OfflineOperation>
   syncMetadata!: Table<SyncMetadata>
   storageStats!: Table<LocalStorageStats>
+  conflicts!: Table<ConflictItem>
 
   constructor() {
     super('TodoAppLocalDB')
@@ -61,6 +63,18 @@ export class LocalDatabase extends Dexie {
       storageStats: 'id'
     }).upgrade(async (trans) => {
       console.log('升级到版本3：支持标签搜索')
+    })
+
+    // 版本4：添加冲突存储表
+    this.version(4).stores({
+      todos: 'id, status, priority, categoryId, userId, createdAt, updatedAt, localStatus, localUpdatedAt, isLocalOnly, dueDate, *tags, [categoryId+status], [userId+status], [status+priority]',
+      categories: 'id, name, createdAt, updatedAt, localStatus, localUpdatedAt, isLocalOnly',
+      offlineOperations: 'id, entityType, entityId, timestamp, status, type, retryCount, [status+timestamp], [entityType+entityId], [type+status]',
+      syncMetadata: 'id',
+      storageStats: 'id',
+      conflicts: 'id, entityType, entityId, timestamp, conflictType, [entityType+entityId], [timestamp+conflictType]'
+    }).upgrade(async (trans) => {
+      console.log('升级到版本4：添加冲突存储表')
     })
 
     // 数据库打开事件
@@ -243,13 +257,14 @@ export class LocalDatabase extends Dexie {
    */
   async resetDatabase() {
     try {
-      await this.transaction('rw', this.todos, this.categories, this.offlineOperations, this.syncMetadata, this.storageStats, async () => {
+      await this.transaction('rw', this.todos, this.categories, this.offlineOperations, this.syncMetadata, this.storageStats, this.conflicts, async () => {
         await Promise.all([
           this.todos.clear(),
           this.categories.clear(),
           this.offlineOperations.clear(),
           this.syncMetadata.clear(),
-          this.storageStats.clear()
+          this.storageStats.clear(),
+          this.conflicts.clear()
         ])
       })
 
