@@ -1,8 +1,9 @@
 ---
 name: 生成一个待办事项的H5应用
-status: backlog
+status: completed
 created: 2025-09-10T02:49:29Z
-progress: 0%
+completed: 2025-09-10T14:08:12Z
+progress: 100%
 prd: .claude/prds/生成一个待办事项的H5应用.md
 github: https://github.com/bailaohe/demo-ccpm-proj/issues/1
 ---
