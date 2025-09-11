@@ -1,5 +1,5 @@
 import { Platform, platformDetector } from './platform'
-import { RouteLocationNormalized, Router } from 'vue-router'
+import type { RouteLocationNormalized, Router } from 'vue-router'
 
 /**
  * 页面生命周期钩子

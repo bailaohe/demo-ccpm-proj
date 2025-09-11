@@ -122,9 +122,7 @@ export default defineConfig({
                 maxEntries: 50,
                 maxAgeSeconds: 60 * 60 * 24 // 1 day
               },
-              cacheKeyWillBeUsed: async ({ request }) => {
-                return `${request.url}?timestamp=${Math.floor(Date.now() / (1000 * 60 * 5))}` // 5分钟缓存
-              }
+              networkTimeoutSeconds: 3
             }
           },
           {

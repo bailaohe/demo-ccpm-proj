@@ -1,7 +1,7 @@
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios'
+import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios'
 import { Platform, platformDetector } from './platform'
 import { unifiedStorage } from './unified-storage'
-import { unifiedAPI, RequestOptions, RequestResponse } from './unified-api'
+import { unifiedAPI, type RequestOptions, type RequestResponse } from './unified-api'
 import type { ApiResponse } from '@/types/api'
 
 /**
@@ -76,7 +76,7 @@ class NetworkStatusManager {
  * H5 HTTP客户端适配器
  */
 class H5HttpClientAdapter implements IHttpClient {
-  private instance: AxiosInstance
+  private instance: typeof axios
 
   constructor() {
     this.instance = axios.create({

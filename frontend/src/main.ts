@@ -1,6 +1,6 @@
 import './assets/main.css'
 
-// Vant UI imports
+// Vant UI imports - 使用正确的路径
 import 'vant/lib/index.css'
 
 import { createApp } from 'vue'

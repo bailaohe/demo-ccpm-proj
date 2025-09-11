@@ -1,7 +1,7 @@
 <template>
   <div class="home-page">
-    <!-- 顶部导航 -->
-    <AppHeader title="待办事项" />
+    <!-- 简化的顶部导航 -->
+    <van-nav-bar title="待办事项管理" fixed placeholder />
     
     <!-- 主要内容 -->
     <div class="home-content">
@@ -11,14 +11,12 @@
           <h2>欢迎使用待办事项</h2>
           <p>高效管理您的日常任务</p>
         </div>
-        <div class="welcome-actions" v-if="!authStore.isAuthenticated">
-          <van-button type="primary" round @click="goToLogin">
-            立即开始
+        <div class="welcome-actions">
+          <van-button type="primary" round @click="goToLogin" style="margin-right: 12px;">
+            登录
           </van-button>
-        </div>
-        <div class="welcome-actions" v-else>
-          <van-button type="primary" round @click="goToTodos">
-            查看待办
+          <van-button type="success" round @click="goToRegister">
+            注册
           </van-button>
         </div>
       </div>
@@ -55,14 +53,15 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
-import AppHeader from '@/components/common/AppHeader.vue'
 
 const router = useRouter()
-const authStore = useAuthStore()
 
 const goToLogin = () => {
   router.push('/login')
+}
+
+const goToRegister = () => {
+  router.push('/register')
 }
 
 const goToTodos = () => {
@@ -74,64 +73,132 @@ const goToTodos = () => {
 .home-page {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding-bottom: 20px;
 }
 
 .home-content {
   padding: 20px;
-  padding-top: calc(46px + 20px); /* 导航栏高度 + padding */
+  padding-top: 80px; /* 为固定导航栏留出空间 */
 }
 
 .welcome-card {
   background: white;
   border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 24px;
+  padding: 32px 24px;
+  margin-bottom: 32px;
   text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
 .welcome-text h2 {
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 600;
   color: #323233;
-  margin: 0 0 8px 0;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
 }
 
 .welcome-text p {
-  font-size: 14px;
+  font-size: 16px;
   color: #646566;
-  margin: 0 0 20px 0;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
 }
 
 .welcome-actions {
-  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.welcome-actions .van-button {
+  min-width: 100px;
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
 
 .feature-item {
   background: white;
-  border-radius: 12px;
-  padding: 20px;
+  border-radius: 16px;
+  padding: 24px 20px;
   text-align: center;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.feature-item .van-icon {
+  margin-bottom: 12px;
 }
 
 .feature-item h3 {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 600;
   color: #323233;
   margin: 12px 0 8px 0;
+  line-height: 1.3;
 }
 
 .feature-item p {
-  font-size: 12px;
+  font-size: 14px;
   color: #969799;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.5;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .home-content {
+    padding: 16px;
+    padding-top: 70px;
+  }
+  
+  .welcome-card {
+    padding: 24px 20px;
+    margin-bottom: 24px;
+  }
+  
+  .welcome-text h2 {
+    font-size: 24px;
+  }
+  
+  .welcome-text p {
+    font-size: 14px;
+  }
+  
+  .features {
+    gap: 16px;
+  }
+  
+  .feature-item {
+    padding: 20px 16px;
+  }
+  
+  .feature-item h3 {
+    font-size: 16px;
+  }
+  
+  .feature-item p {
+    font-size: 12px;
+  }
+  
+  .welcome-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .welcome-actions .van-button {
+    width: 100%;
+    max-width: 200px;
+  }
 }
 </style>

@@ -25,7 +25,11 @@
       "Bash(echo:*)",
       "Bash(done)",
       "Bash(gh issue list:*)",
-      "Bash(do)"
+      "Bash(do)",
+      "Bash(env -u:*)",
+      "Bash(for:*)",
+      "Bash(npm run dev:*)",
+      "Bash(open:*)"
     ],
     "deny": [],
     "ask": []
